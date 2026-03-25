@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validation</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body style="background-color: black;">
+<div ng-app="MyApp" ng-controller="MyCtrl">
+    <h1 style="color: burlywood;">Email Validation</h1>
+    <form name="myForm">
+        <input type="text" name="email" ng-model="email" placeholder="Enter your email" ng-pattern="emailRegex" required>
+        <p style="color:green" ng-show="myForm.email.$valid">Valid email</p>
+    </form>
+    <p style="color: burlywood;">Your Input: {{email}}</p>
+</div>
+<script>
+    var app = angular.module("MyApp", []);
+    app.controller("MyCtrl", function($scope) {
+        $scope.email = "";
+        $scope.emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    });
+</script>
+</body>
+</html>

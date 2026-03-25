@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting Student</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body style="background-color: black;">
+    <div ng-app="MyApp" ng-controller="MyCtrl">
+        <input type="text" ng-model="studentName" placeholder="Enter Student Name">
+        <button ng-click="greet()" style="background-color: rgb(223, 161, 95); color: white;">Greet</button>
+        <h1 style="color: burlywood;">{{greetingMessage}}</h1>
+    </div>
+    <script>
+        var app = angular.module("MyApp", []);
+        app.controller("MyCtrl", function($scope) {
+            $scope.studentName = "";
+            $scope.greetingMessage = "";
+            $scope.greet = function() {
+                $scope.greetingMessage = "Hello, " + $scope.studentName + "!";
+            };
+        });
+    </script>
+</body>
+</html>
